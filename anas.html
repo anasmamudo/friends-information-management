@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends Information Management Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-200 font-sans antialiased">
+
+    <nav id="top-nav" class="bg-emerald-600 text-white px-6 py-4 flex justify-between items-center shadow-md sticky top-0 z-40" style="display: none;">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchUserTab('dashboard')">
+            <i class="fa-solid fa-users-gear text-2xl"></i>
+            <span class="font-black text-lg tracking-wide uppercase">Mamudo Portal</span>
+        </div>
+        <div class="flex items-center space-x-6 text-sm font-bold">
+            <button onclick="switchUserTab('dashboard')" class="hover:text-emerald-200 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </button>
+           
+           
+            <button onclick="switchUserTab('updates')" class="hover:text-emerald-200 transition flex items-center gap-1.5 relative">
+                <i class="fa-solid fa-bullhorn"></i> Updates Hub
+                <span id="update-badge" class="absolute -top-3.5 -right-5 bg-red-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+       
+            <div class="h-4 w-[1px] bg-emerald-500"></div>
+            <span id="user-display-name" class="text-emerald-100 italic font-normal"></span>
+            <button onclick="logout()" class="bg-emerald-600 hover:bg-emerald-800 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 border border-emerald-500/30">
+                <i class="fa-solid fa-power-off">
+                    
+             </i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <section id="page-login" class="page active">
+            <div class="max-w-md mx-auto mt-16 bg-white p-8 rounded-2xl shadow-xl border border-gray-200">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 class="text-2xl font-black text-gray-900">Mamudo Portal Acces</h2>
+                    <p class="text-gray-400 text-xs mt-1">Provide credentials to clear secure channel sync</p>
+                </div>
+                <form onsubmit="handleLogin(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Email Address</label>
+                        <input type="email" id="login-email" required class="w-full bg-gray-50 px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Password Key</label>
+                        <input type="password" id="login-password" required class="w-full bg-gray-50 px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-emerald-600/20 text-sm mt-2">
+                        Login  <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </form>
+                <div class="mt-6 pt-6 border-t text-center text-xs text-gray-500">
+                   Create your account profile ? <button onclick="navigateTo('page-register')" class="text-emerald-600 font-bold hover:underline">Register Your New Account</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-register" class="page">
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <div class="flex items-center space-x-4 mb-8 pb-4 border-b">
+                    <button onclick="navigateTo('page-login')" class="text-gray-400 hover:text-gray-600 text-lg"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div>
+                        <h2 class="text-xl font-black text-gray-900">Registration Core Enrollment</h2>
+                        <p class="text-gray-400 text-xs mt-0.5">Fill out registry variables down accurately for structural account validation</p>
+                    </div>
+                </div>
+                <form id="main-registration-form" onsubmit="handleRegister(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Full Legal Name</label>
+                            <input type="text" id="reg-name" required placeholder="Firstname Lastname" class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Unique Username</label>
+                            <input type="text" id="reg-username" required placeholder="username" class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Email Address</label>
+                            <input type="email" id="reg-email" required placeholder="name@domain.com" class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Secure Password</label>
+                            <input type="password" id="reg-pass" required placeholder="Min 6 characters" class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Phone Number</label>
+                            <input type="tel" id="reg-phone" required placeholder="e.g. +234..." class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Bank Statement Account</label>
+                            <input type="text" id="reg-bank" required placeholder="Account No - Bank Title" class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Date of Birth</label>
+                            <input type="date" id="reg-dob" required class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Gender Identification</label>
+                            <select id="reg-gender" required class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                                <option value="">Select Gender Alignment</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1"> Notes</label>
+                        <textarea id="reg-notes" rows="2" placeholder="Write any details about your background profile..." class="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Profile Image</label>
+                        <input type="file" id="reg-pic" accept="image/*" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition shadow-lg tracking-wider text-sm">
+                        Submit Your Registry Request <i class="fa-solid fa-paper-plane ml-1"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="page-user-dashboard" class="page">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="space-y-6">
+                    <div id="user-profile-card" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-20 bg-gradient-to-r from-emerald-600 to-teal-600"></div>
+                        <div class="relative pt-6">
+                            <img id="user-avatar" class="w-24 h-24 rounded-full object-cover mx-auto border-4 border-white shadow-md bg-gray-200">
+                            <h3 id="user-profile-name" class="text-lg font-black text-gray-900 mt-3"></h3>
+                            <p id="user-profile-username" class="text-xs text-emerald-600 font-semibold"></p>
+                        </div>
+                        <div class="mt-6 pt-6 border-t text-left text-xs space-y-3.5 text-gray-600">
+                            <div class="flex justify-between"><span class="font-bold uppercase text-gray-400 text-[10px]">Phone Line</span><span id="user-profile-phone" class="font-semibold text-gray-900"></span></div>
+                            <div class="flex justify-between"><span class="font-bold uppercase text-gray-400 text-[10px]">Bank Data</span><span id="user-profile-bank" class="font-semibold text-gray-900"></span></div>
+                            <div class="flex justify-between"><span class="font-bold uppercase text-gray-400 text-[10px]">Birthdate</span><span id="user-profile-dob" class="font-semibold text-gray-900"></span></div>
+                            <div class="flex justify-between"><span class="font-bold uppercase text-gray-400 text-[10px]">Gender Alignment</span><span id="user-profile-gender" class="font-semibold text-gray-900"></span></div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t space-y-3">
+                            <button onclick="showDonationContainer()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition shadow flex items-center justify-center gap-1.5"><i class="fa-solid fa-plus"></i> File Contribution Form Entry</button>
+                            <button onclick="printUserProfileReport()" class="w-full bg-white hover:bg-gray-50 border text-gray-700 text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-print"></i> Statement Report Of Contribution</button>
+                            <button onclick="togglePasswordChangeView()" class="w-full bg-gray-50 hover:bg-gray-100 text-gray-500 text-[11px] py-1.5 rounded-lg transition">Change Password Key</button>
+                            <div id="pass-change-fields" class="hidden pt-3 border-t space-y-2 text-left">
+                                <label class="block text-[10px] font-bold text-gray-400 uppercase">Enter New Password Code</label>
+                                <div class="flex gap-2">
+                                    <input type="password" id="user-new-pass" placeholder="Min 6 chars" class="flex-grow bg-gray-50 border rounded-lg px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-emerald-500">
+                                    <button onclick="processUserPasswordMutation()" class="bg-emerald-600 text-white px-3 py-1 rounded-lg text-xs font-bold hover:bg-emerald-700 transition">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="user-donation-container" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4 hidden">
+                        <div class="flex justify-between items-center pb-2 border-b">
+                            <h4 class="font-black text-gray-900 text-sm">File Secure Contribution Form</h4>
+                            <button onclick="hideDonationContainer()" class="text-gray-400 hover:text-gray-600 text-sm"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <form onsubmit="submitTransaction(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-gray-400 mb-1">Contribution Amount (₦)</label>
+                                <input type="number" id="tx-amount" required placeholder="e.g. 50000" class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-gray-400 mb-1">Validation Memo / Note</label>
+                                <input type="text" id="tx-note" placeholder="Provide transaction proof note variables..." class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition shadow">Transmit Entry Log Request</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div><p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Your Balance</p><h3 id="user-bal" class="text-xl font-black text-emerald-700 mt-1">₦0</h3></div>
+                            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <div id="card-group-net-pool" class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div><p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Net Group Pool Capital</p><h3 id="user-group-net" class="text-xl font-black text-gray-900 mt-1">₦0</h3></div>
+                            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-building-columns"></i></div>
+                        </div>
+                        <div id="card-group-total-out" class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div><p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Total Group Outflow</p><h3 id="user-group-out" class="text-xl font-black text-amber-700 mt-1">₦0</h3></div>
+                            <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                        </div>
+                    </div>
+
+                    <div id="unverified-lock-msg" class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center hidden">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500 text-3xl mb-3"></i>
+                        <h4 class="font-bold text-amber-900 text-base">Account Security Verification Validation Required</h4>
+                        <p class="text-amber-700 text-xs max-w-md mx-auto mt-1">Your registered account are successfully securely . To access group accounting balance books or noticeboard notifications, you must seek clearance confirmation activation manually from Root Administrator.</p>
+                    </div>
+
+                    <div id="user-tx-table-container" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b flex justify-between items-center bg-gray-50">
+                            <h4 class="font-black text-gray-900 text-sm uppercase tracking-wide">Account User Interaction Statements</h4>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full tracking-wider uppercase">Live Real-Time Active Connection</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 text-gray-400 font-bold text-[10px] uppercase border-b tracking-wider">
+                                        <th class="p-4">Timestamp Clock</th>
+                                        <th class="p-4">Type Class</th>
+                                        <th class="p-4">Target Identity Name</th>
+                                        <th class="p-4">Amount Variable</th>
+                                        <th class="p-4">Note Context Description</th>
+                                        <th class="p-4 text-center">Status Index</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="user-tx-table" class="divide-y text-gray-600"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-admin-dashboard" class="page">
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 text-xl flex items-center justify-center shadow-inner"><i class="fa-solid fa-users"></i></div>
+                        <div><p class="text-[10px] text-gray-400 font-bold uppercase">Total Tracked Members</p><h3 id="adm-total-members" class="text-2xl font-black text-gray-900 mt-0.5">0</h3></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 text-xl flex items-center justify-center shadow-inner"><i class="fa-solid fa-circle-down"></i></div>
+                        <div><p class="text-[10px] text-gray-400 font-bold uppercase">Total Inflow Deposits</p><h3 id="adm-total-standard" class="text-2xl font-black text-emerald-700 mt-0.5">₦0</h3></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 text-xl flex items-center justify-center shadow-inner"><i class="fa-solid fa-vault"></i></div>
+                        <div><p class="text-[10px] text-gray-400 font-bold uppercase">Net Operational Pool</p><h3 id="adm-net-bal" class="text-2xl font-black text-blue-700 mt-0.5">₦0</h3></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 text-xl flex items-center justify-center shadow-inner"><i class="fa-solid fa-circle-up"></i></div>
+                        <div><p class="text-[10px] text-gray-400 font-bold uppercase">Group Payouts</p><h3 id="adm-total-with" class="text-2xl font-black text-amber-700 mt-0.5">₦0</h3></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-gray-100 flex flex-wrap gap-4 items-center justify-between">
+                    <div class="flex gap-3">
+                        <button onclick="openAdminGlobalWithdrawalDialog()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition shadow flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-dollar"></i> Disburse Rotation Group Payout Payout</button>
+                        <button onclick="printAdminMembersRegistry()" class="bg-white hover:bg-gray-50 text-gray-700 font-bold text-xs px-4 py-2.5 border rounded-lg transition flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Print Entire System Registry</button>
+                    </div>
+                    <div class="relative w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-gray-400 text-xs"></i>
+                        <input type="text" id="adm-search-input" onkeyup="renderAdminDashboard()" placeholder="Search registry name..." class="w-full bg-gray-50 pl-9 pr-4 py-2 border rounded-lg text-xs outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-5 py-3 border-b bg-amber-50/50 border-amber-100 text-amber-900 font-bold text-xs uppercase tracking-wide flex items-center gap-1.5"><i class="fa-solid fa-bell-exclamation text-amber-500"></i> Pending Validation Verification Ledger Inputs Queue</div>
+                    <div id="adm-pending-container"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 border-b"><h4 class="font-black text-gray-900 text-sm uppercase tracking-wide">Structural Membership Allocation Management Board Directory</h4></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-400 font-bold text-[10px] uppercase border-b tracking-wider">
+                                    <th class="p-4 text-center">Index</th>
+                                    <th class="p-4">Identity Profile Profile</th>
+                                    <th class="p-4">Security Clearance</th>
+                                    <th class="p-4">Enrollment Data</th>
+                                    <th class="p-4">Aggregated Deposits</th>
+                                    <th class="p-4">Phone Line Contact</th>
+                                    <th class="p-4 text-center">Administrative Override Control Mutations</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-members-table" class="divide-y text-gray-600"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-updates-hub" class="page">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-black text-gray-900">Notice Board Stream Notifications</h2>
+                        <p class="text-gray-400 text-xs mt-0.5">Real-time interaction log timeline data broadcast feed</p>
+                    </div>
+                    <button onclick="togglePostFormContainer()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square"></i> <span id="toggle-post-text">Create New Update</span></button>
+                </div>
+
+                <div id="posting-form-container" class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 space-y-4 hidden">
+                    <h3 class="font-black text-gray-900 text-sm">Broadcast Notice Information</h3>
+                    <form onsubmit="handleCreateUpdateBroadcast(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-gray-400 mb-1">Notice Headline Title</label>
+                            <input type="text" id="up-title" required placeholder="Enter headline context title..." class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-gray-400 mb-1">Notice Communication Body Statement Description</label>
+                            <textarea id="up-body" rows="3" required placeholder="Write the main message statement copy context details here..." class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-gray-400 mb-1">Attach Media Image Illustration Asset</label>
+                            <input type="file" id="up-image" accept="image/*" class="w-full text-xs text-gray-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200">
+                        </div>
+                        <div class="flex justify-end space-x-2 pt-2">
+                            <button type="button" onclick="togglePostFormContainer()" class="text-xs font-bold text-gray-500 border px-4 py-2 rounded-xl hover:bg-gray-50 transition">Cancel</button>
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2 rounded-xl transition shadow">Deploy Stream Notification <i class="fa-solid fa-paper-plane ml-1"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="updates-stream-box" class="space-y-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="admin-edit-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center pb-2 border-b">
+                <h3 class="font-black text-gray-900 text-base">Modify System Registry Matrix variables</h3>
+                <button onclick="closeAdminEditModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleAdminSaveUser(event)" class="space-y-4">
+                <input type="hidden" id="edit-user-id">
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Legal Name String</label>
+                    <input type="text" id="edit-user-name" required class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-1 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Phone Line String</label>
+                    <input type="text" id="edit-user-phone" required class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-1 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Bank Statement Variable</label>
+                    <input type="text" id="edit-user-bank" required class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-1 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Aggregated Ledger Contribution Deposit Bal (₦)</label>
+                    <input type="number" step="any" id="edit-user-deposit" required class="w-full bg-gray-50 px-3 py-2 border rounded-xl text-xs outline-none focus:ring-1 focus:ring-emerald-500">
+                </div>    
+                <div class="flex justify-end space-x-2 pt-2 border-t">
+                    <button type="button" onclick="closeAdminEditModal()" class="text-xs bg-white text-gray-500 border px-3 py-2 rounded-xl">Cancel</button>
+                    <button type="submit" class="text-xs bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl shadow hover:bg-emerald-700">Save Mutation Override</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="universal-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+            <div id="modal-icon-container"></div>
+            <h3 id="modal-title" class="text-lg font-black text-gray-900"></h3>
+            <div id="modal-body-content" class="text-xs text-gray-500 leading-relaxed"></div>
+            <button onclick="closeUniversalModal()" class="w-full bg-gray-900 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg">Statement Confirmation</button>
+        </div>
+    </div>
+
+    <div id="cloud-loading-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-70 z-50 flex flex-col items-center justify-center text-white font-bold hidden">
+        <i class="fa-solid fa-spinner fa-spin text-4xl mb-2 text-emerald-500"></i>
+        <p id="cloud-loading-text">Proccesing...</p>
+    </div>
+
+    <div id="print-area" class="hidden"></div>
+
+    <script>
+        // ==========================================================
+        // SECURE CENTRAL DATABASE SYNC LOGIC API KEYS CONFIGURATION
+        // ==========================================================
+        const CLOUD_BIN_ID = "6a36b21bf5f4af5e2914b654"; 
+        const CLOUD_MASTER_KEY = "$2a$10$0K//5fPL791MWF1h9TbUT.LdNPAmyxNPxFT3CAJYkP3uN71xABelK"; 
+        const CLOUD_API_URL = `https://api.jsonbin.io/v3/b/${CLOUD_BIN_ID}`;
+        // System Seed Baseline Variables
+        const DEFAULT_SEED_MEMBERS = [
+            { 
+                id: "admin_root", 
+                name: "Anas Mamudo", 
+                username: "anas_admin", 
+                email: "admin@app.com", 
+                password: "07050349", 
+                phone: "+2348012345678", 
+                bank: "0123456789 - Access Bank", 
+                dob: "1995-04-12", 
+                gender: "Male", 
+                notes: "Primary Root Administrator Platform Manager", 
+                role: "admin", 
+                verified: true,
+                avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23047857'/><text x='50%25' y='55%25' font-size='35' fill='white' font-family='sans-serif' text-anchor='middle' font-weight='bold'>AM</text></svg>", 
+                deposit: 0,
+                regDate: "2026-01-01"
+            }
+        ];
+
+        // Central System Arrays State Engine memory allocations
+        let APP_MEMBERS = [];
+        let GLOBAL_POOL_WITHDRAWALS = 0;
+        let APP_TRANSACTIONS = [];
+        let APP_UPDATES = [];
+        let CURRENT_SESSION_USER = null;
+
+        // UI Loading State Controls
+        function showLoader(message) {
+            document.getElementById('cloud-loading-text').innerText = message;
+            document.getElementById('cloud-loading-overlay').classList.remove('hidden');
+        }
+        function hideLoader() {
+            document.getElementById('cloud-loading-overlay').classList.add('hidden');
+        }
+        // Initialize & Read Data from Cloud on Boot
+        async function initCloudDatabase() {
+            showLoader("Downloading system registry...");
+            try {
+                const response = await fetch(CLOUD_API_URL, {
+                    method: 'GET',
+                    headers: { 'X-Master-Key': CLOUD_MASTER_KEY }
+                });
+                if (!response.ok) throw new Error("Database uninitialized");
+                
+                const resData = await response.json();
+                const cloudData = resData.record;
+                
+                APP_MEMBERS = cloudData.members || DEFAULT_SEED_MEMBERS;
+                GLOBAL_POOL_WITHDRAWALS = parseFloat(cloudData.globalWithdrawals) || 0;
+                APP_TRANSACTIONS = cloudData.transactions || [];
+                APP_UPDATES = cloudData.updates || [];
+
+                let rootAdmin = APP_MEMBERS.find(m => m.id === "admin_root");
+                if (rootAdmin) { rootAdmin.password = "07050349"; rootAdmin.verified = true; }
+
+            } catch (error) {
+                console.warn("Database empty, provisioning default schema...", error);
+                APP_MEMBERS = DEFAULT_SEED_MEMBERS;
+                GLOBAL_POOL_WITHDRAWALS = 0;
+                APP_TRANSACTIONS = [];
+                APP_UPDATES = [];
+                await commitDatabaseUpdate(true);
+            } finally {
+                hideLoader();
+                navigateTo('page-login');
+            }
+        }
+
+        // Transmit Local State mutations instantly to JSONBin Cloud
+        async function commitDatabaseUpdate(quiet = false) {
+            if (!quiet) showLoader("Saving secure records to cloud...");
+            
+            const payload = {
+                members: APP_MEMBERS,
+                globalWithdrawals: GLOBAL_POOL_WITHDRAWALS,
+                transactions: APP_TRANSACTIONS,
+                updates: APP_UPDATES,
+                lastUpdated: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch(CLOUD_API_URL, {
+                    method: 'PUT',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': CLOUD_MASTER_KEY
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error("Write rejected by server");
+            } catch (error) {
+                console.error("Cloud mutation failed:", error);
+                alert("Critical Database Sync Error: Check network connection status.");
+            } finally {
+                if (!quiet) hideLoader();
+            }
+        }
+
+        // Launch Setup Automation on DOM load
+        window.addEventListener('DOMContentLoaded', initCloudDatabase);
+
+        // ==========================================
+        // PORTAL DESK CONTROL INTERACTION SCRIPTS
+        // ==========================================
+        function triggerPopUpModal(title, messageHtml, type = "success") {
+            const container = document.getElementById('universal-modal');
+            const iconBox = document.getElementById('modal-icon-container');
+            const titleBox = document.getElementById('modal-title');
+            const bodyBox = document.getElementById('modal-body-content');
+            titleBox.innerText = title;
+            bodyBox.innerHTML = messageHtml;
+            if (type === "success") {
+                iconBox.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl bg-emerald-100 text-emerald-600";
+                iconBox.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            } else if (type === "alert") {
+                iconBox.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl bg-amber-100 text-amber-600";
+                iconBox.innerHTML = `<i class="fa-solid fa-bell"></i>`;
+            } else {
+                iconBox.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl bg-blue-100 text-blue-600";
+                iconBox.innerHTML = `<i class="fa-solid fa-circle-info"></i>`;
+            }
+            container.classList.remove('hidden');
+        }
+
+        function closeUniversalModal() { document.getElementById('universal-modal').classList.add('hidden'); }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) targetPage.classList.add('active');
+            
+            if(pageId === 'page-login' || pageId === 'page-register') {
+                document.getElementById('top-nav').style.display = 'none';
+            } else {
+                document.getElementById('top-nav').style.display = 'flex';
+            }
+            window.scrollTo(0,0);
+        }
+
+        function switchUserTab(tabName) {
+            if(tabName === 'dashboard') {
+                if(CURRENT_SESSION_USER.role === 'admin') {
+                    renderAdminDashboard();
+                    navigateTo('page-admin-dashboard');
+                } else {
+                    renderUserDashboard();
+                    navigateTo('page-user-dashboard');
+                }
+            } else if(tabName === 'updates') {
+                renderUpdatesHub();
+                navigateTo('page-updates-hub');
+            }
+        }
+
+        function togglePasswordChangeView() { document.getElementById('pass-change-fields').classList.toggle('hidden'); }
+
+        async function processUserPasswordMutation() {
+            const field = document.getElementById('user-new-pass');
+            const val = field.value.trim();
+            if(val.length < 6) { alert("Kuskure: Kalmar sirri dole ta kai tsawon akalla harafi 6."); return; }
+            
+            await initCloudDatabase();
+            const idx = APP_MEMBERS.findIndex(m => m.id === CURRENT_SESSION_USER.id);
+            if(idx !== -1) {
+                APP_MEMBERS[idx].password = val;
+                CURRENT_SESSION_USER.password = val;
+                await commitDatabaseUpdate();
+                alert("An sauya kalmar sirrinka cikin nasara!");
+                field.value = '';
+                togglePasswordChangeView();
+            }
+        }
+
+        function showDonationContainer() {
+            if (CURRENT_SESSION_USER && CURRENT_SESSION_USER.verified === false) {
+                alert("Action Blocked: Unverified accounts cannot submit contribution entries.");
+                return;
+            }
+            document.getElementById('user-donation-container').classList.remove('hidden');
+            document.getElementById('user-profile-card').classList.add('hidden');
+        }
+        function hideDonationContainer() {
+            document.getElementById('user-donation-container').classList.add('hidden');
+            document.getElementById('user-profile-card').classList.remove('hidden');
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const targetEmail = document.getElementById('login-email').value.trim().toLowerCase();
+            const targetPassword = document.getElementById('login-password').value;
+            
+            await initCloudDatabase();
+            
+            const matchingProfile = APP_MEMBERS.find(user => user.email.toLowerCase() === targetEmail);
+            if (!matchingProfile || matchingProfile.password !== targetPassword) {
+                alert("Authentication Failed: Invalid identity validation credentials.");
+                return;
+            }
+            CURRENT_SESSION_USER = matchingProfile;
+            document.getElementById('user-display-name').innerText = `User: ${matchingProfile.name}`;
+            triggerPopUpModal("Access Granted!", `<p class="text-center">Welcome back, <strong>${matchingProfile.name}</strong>!</p>`, "success");
+            updateAlertBadgeInterface();
+            if (matchingProfile.role === 'admin') {
+                renderAdminDashboard();
+                navigateTo('page-admin-dashboard');
+            } else {
+                renderUserDashboard();
+                navigateTo('page-user-dashboard');
+            }
+        }
+
+        function updateAlertBadgeInterface() {
+            let unseenCount = APP_UPDATES.filter(item => !item.seenBy || !item.seenBy.includes(CURRENT_SESSION_USER.name)).length;
+            const badge = document.getElementById('update-badge');
+            if(unseenCount > 0) { badge.innerText = unseenCount; badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            await initCloudDatabase();
+            
+            let emailValue = document.getElementById('reg-email').value.trim().toLowerCase();
+            if (APP_MEMBERS.some(u => u.email.toLowerCase() === emailValue)) { alert("Email already exists."); return; }
+
+            const finalizeAndSave = async (avatarToSave) => {
+                APP_MEMBERS.push({
+                    id: "usr_" + Date.now(),
+                    name: document.getElementById('reg-name').value.trim(),
+                    username: document.getElementById('reg-username').value.trim(),
+                    email: emailValue,
+                    password: document.getElementById('reg-pass').value,
+                    phone: document.getElementById('reg-phone').value.trim(),
+                    bank: document.getElementById('reg-bank').value.trim(),
+                    dob: document.getElementById('reg-dob').value,
+                    gender: document.getElementById('reg-gender').value,
+                    notes: document.getElementById('reg-notes').value.trim(),
+                    role: "member",
+                    verified: false, 
+                    avatar: avatarToSave,
+                    deposit: 0,
+                    regDate: new Date().toISOString().split('T')[0]
+                });
+                await commitDatabaseUpdate();
+                alert("Registered Successfully! Waiting for Admin verification activation.");
+                document.getElementById('main-registration-form').reset();
+                navigateTo('page-login');
+            };
+            
+            let fileInput = document.getElementById('reg-pic');
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async function(event) { await finalizeAndSave(event.target.result); };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                await finalizeAndSave("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%236b7280'/><text x='50%25' y='55%25' font-size='35' fill='white' font-family='sans-serif' text-anchor='middle'>U</text></svg>");
+            }
+        }
+
+        function logout() { CURRENT_SESSION_USER = null; navigateTo('page-login'); }
+
+        function renderUserDashboard() {
+            const u = APP_MEMBERS.find(m => m.id === CURRENT_SESSION_USER.id);
+            if(!u) return logout();
+
+            let totalInflows = APP_MEMBERS.filter(m => m.role !== 'admin').reduce((sum, m) => sum + (m.deposit || 0), 0);
+            document.getElementById('user-bal').innerText = `₦${(u.deposit || 0).toLocaleString()}`;
+            document.getElementById('user-group-net').innerText = `₦${(totalInflows - GLOBAL_POOL_WITHDRAWALS).toLocaleString()}`;
+            document.getElementById('user-group-out').innerText = `₦${GLOBAL_POOL_WITHDRAWALS.toLocaleString()}`;
+
+            document.getElementById('user-avatar').src = u.avatar || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%236b7280'/><text x='50%25' y='55%25' font-size='35' fill='white' font-family='sans-serif' text-anchor='middle'>U</text></svg>";
+            document.getElementById('user-profile-name').innerText = u.name;
+            document.getElementById('user-profile-username').innerText = `@${u.username}`;
+            document.getElementById('user-profile-phone').innerText = u.phone;
+            document.getElementById('user-profile-bank').innerText = u.bank;
+            document.getElementById('user-profile-dob').innerText = u.dob;
+            document.getElementById('user-profile-gender').innerText = u.gender;
+
+            const lockMsg = document.getElementById('unverified-lock-msg');
+            const tableContainer = document.getElementById('user-tx-table-container');
+            const cardGroupNet = document.getElementById('card-group-net-pool');
+            const cardGroupTotalOut = document.getElementById('card-group-total-out');
+
+            if (u.verified === false) {
+                lockMsg.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                cardGroupNet.classList.add('hidden');
+                cardGroupTotalOut.classList.add('hidden');
+            } else {
+                lockMsg.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+                cardGroupNet.classList.remove('hidden');
+                cardGroupTotalOut.classList.remove('hidden');
+
+                const tableBody = document.getElementById('user-tx-table');
+                tableBody.innerHTML = '';
+                const records = APP_TRANSACTIONS.filter(t => t.userId === u.id || t.type === "Group Payout");
+                records.sort((a,b) => b.txId.localeCompare(a.txId)).forEach(t => {
+                    let badge = t.status === 'Approved' ? "bg-emerald-100 text-emerald-800" : (t.status === 'Rejected' ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800");
+                    tableBody.innerHTML += `
+                        <tr>
+                            <td class="p-4 font-mono text-xs">${t.timestamp}</td>
+                            <td class="p-4 text-xs font-bold">${t.type}</td>
+                            <td class="p-4 text-xs">${t.userName}</td>
+                            <td class="p-4 font-extrabold">₦${t.amount.toLocaleString()}</td>
+                            <td class="p-4 text-xs text-gray-500">${t.note}</td>
+                            <td class="p-4 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badge}">${t.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+            updateAlertBadgeInterface();
+        }
+
+        async function submitTransaction(e) {
+            e.preventDefault();
+            if (CURRENT_SESSION_USER && CURRENT_SESSION_USER.verified === false) return alert("Action Blocked.");
+            
+            await initCloudDatabase();
+            
+            APP_TRANSACTIONS.push({
+                txId: "tx_" + Date.now(),
+                userId: CURRENT_SESSION_USER.id,
+                userName: CURRENT_SESSION_USER.name,
+                amount: parseFloat(document.getElementById('tx-amount').value),
+                type: "Deposit",
+                note: document.getElementById('tx-note').value.trim() || "Regular Contribution",
+                status: "Pending",
+                timestamp: new Date().toLocaleString()
+            });
+            await commitDatabaseUpdate();
+            hideDonationContainer();
+            renderUserDashboard();
+            alert("Entry logged successfully and submitted for validation confirm matching indicators!");
+        }
+
+        function togglePostFormContainer() {
+            if (CURRENT_SESSION_USER && CURRENT_SESSION_USER.verified === false) return alert("Action Blocked.");
+            const formBox = document.getElementById('posting-form-container');
+            const btnText = document.getElementById('toggle-post-text');
+            if (formBox.classList.contains('hidden')) {
+                formBox.classList.remove('hidden'); btnText.innerText = "Hide Post Form";
+            } else {
+                formBox.classList.add('hidden'); btnText.innerText = "Create New Update";
+            }
+        }
+
+        async function handleCreateUpdateBroadcast(e) {
+            e.preventDefault();
+            if (CURRENT_SESSION_USER && CURRENT_SESSION_USER.verified === false) return alert("Blocked.");
+            
+            const fileField = document.getElementById('up-image');
+            const commitPost = async (imgData) => {
+                await initCloudDatabase();
+                APP_UPDATES.push({
+                    id: "up_" + Date.now(),
+                    title: document.getElementById('up-title').value.trim(),
+                    body: document.getElementById('up-body').value.trim(),
+                    image: imgData || "",
+                    author: CURRENT_SESSION_USER.name,
+                    timestamp: new Date().toLocaleString(),
+                    seenBy: [CURRENT_SESSION_USER.name],
+                    likes: [],
+                    comments: []
+                });
+                await commitDatabaseUpdate();
+                document.getElementById('posting-form-container').classList.add('hidden');
+                document.getElementById('toggle-post-text').innerText = "Create New Update";
+                renderUpdatesHub();
+            };
+
+            if (fileField && fileField.files && fileField.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async function(event) { await commitPost(event.target.result); };
+                reader.readAsDataURL(fileField.files[0]);
+            } else {
+                await commitPost("");
+            }
+        }
+
+        async function toggleLikePost(postId) {
+            if (CURRENT_SESSION_USER && CURRENT_SESSION_USER.verified === false) return alert("Action Blocked.");
+            
+            await initCloudDatabase();
+            const idx = APP_UPDATES.findIndex(p => p.id === postId);
+            if(idx !== -1) {
+                if(!APP_UPDATES[idx].likes) APP_UPDATES[idx].likes = [];
+                const userIdx = APP_UPDATES[idx].likes.indexOf(CURRENT_SESSION_USER.name);
+                if(userIdx === -1) {
+                    APP_UPDATES[idx].likes.push(CURRENT_SESSION_USER.name);
+                } else {
+                    APP_UPDATES[idx].likes.splice(userIdx, 1);
+                }
+                await commitDatabaseUpdate();
+                renderUpdatesHub();
+            }
+        }
+
+        async function submitCommentPost(e, postId) {
+            e.preventDefault();
+            if (CURRENT_SESSION_USER && CURRENT_SESSION_USER.verified === false) return alert("Blocked.");
+            
+            const inputField = document.getElementById(`comment-in-${postId}`);
+            const commentText = inputField.value.trim();
+            if(!commentText) return;
+
+            await initCloudDatabase();
+            const idx = APP_UPDATES.findIndex(p => p.id === postId);
+            if(idx !== -1) {
+                if(!APP_UPDATES[idx].comments) APP_UPDATES[idx].comments = [];
+                APP_UPDATES[idx].comments.push({
+                    user: CURRENT_SESSION_USER.name,
+                    text: commentText,
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                });
+                await commitDatabaseUpdate();
+                inputField.value = '';
+                renderUpdatesHub();
+            }
+        }
+
+        function renderUpdatesHub() {
+            const container = document.getElementById('updates-stream-box');
+            if(!container) return;
+            container.innerHTML = '';
+
+            let customMutationMade = false;
+            APP_UPDATES.forEach(item => {
+                if(!item.seenBy) item.seenBy = [];
+                if(CURRENT_SESSION_USER && !item.seenBy.includes(CURRENT_SESSION_USER.name)){
+                    item.seenBy.push(CURRENT_SESSION_USER.name);
+                    customMutationMade = true;
+                }
+            });
+            if(customMutationMade) commitDatabaseUpdate(true);
+
+            APP_UPDATES.sort((a,b) => b.id.localeCompare(a.id)).forEach(item => {
+                if(!item.likes) item.likes = [];
+                if(!item.comments) item.comments = [];
+                
+                let hasLiked = item.likes.includes(CURRENT_SESSION_USER.name);
+                let likeBtnClass = hasLiked ? "text-blue-600 font-bold" : "text-gray-500 font-medium";
+                let commentsHtml = item.comments.map(c => `
+                    <div class="bg-gray-50 p-2.5 rounded-xl text-xs">
+                        <span class="font-bold text-gray-900">${c.user}:</span>
+                        <span class="text-gray-700 ml-1">${c.text}</span>
+                        <span class="block text-[9px] text-gray-400 mt-0.5">${c.time}</span>
+                    </div>
+                `).join('');
+
+                container.innerHTML += `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                        <div>
+                            <h5 class="font-bold text-gray-900 text-base">${item.title}</h5>
+                            <p class="text-[11px] text-gray-400">By: <span class="text-emerald-600 font-semibold">${item.author}</span> • ${item.timestamp}</p>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">${item.body}</p>
+                        ${item.image ? `<img src="${item.image}" class="w-full h-auto max-h-72 object-cover rounded-lg border">` : ''}
+                        
+                        <div class="flex justify-between items-center text-xs text-gray-400 pt-2 border-b pb-2">
+                            <span><i class="fa-solid fa-thumbs-up text-blue-500"></i> ${item.likes.length} Likes</span>
+                            <span>${item.comments.length} Comments</span>
+                        </div>
+
+                        <div class="flex items-center gap-6 text-sm border-b pb-2">
+                            <button onclick="toggleLikePost('${item.id}')" class="flex items-center gap-1 hover:bg-gray-50 px-3 py-1.5 rounded-lg transition ${likeBtnClass}">
+                                <i class="fa-solid fa-thumbs-up"></i> <span>Like</span>
+                            </button>
+                            <label for="comment-in-${item.id}" class="flex items-center gap-1 text-gray-500 font-medium hover:bg-gray-50 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <i class="fa-solid fa-comment"></i> <span>Comment</span>
+                            </label>
+                        </div>
+
+                        <div class="space-y-2 max-h-48 overflow-y-auto pt-2">
+                            ${commentsHtml}
+                        </div>
+
+                        <form onsubmit="submitCommentPost(event, '${item.id}')" class="flex gap-2">
+                            <input type="text" id="comment-in-${item.id}" required placeholder="Write a comment..." class="flex-grow bg-gray-50 px-4 py-2 text-xs border rounded-full outline-none focus:ring-2 focus:ring-emerald-500">
+                            <button type="submit" class="bg-emerald-600 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-emerald-700 transition shadow"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                `;
+            });
+        }
+
+        function openAdminEditUserModal(userId) {
+            const u = APP_MEMBERS.find(m => m.id === userId);
+            if(!u) return;
+            document.getElementById('edit-user-id').value = u.id;
+            document.getElementById('edit-user-name').value = u.name;
+            document.getElementById('edit-user-phone').value = u.phone;
+            document.getElementById('edit-user-bank').value = u.bank;
+            document.getElementById('edit-user-deposit').value = u.deposit || 0;
+            document.getElementById('admin-edit-modal').classList.remove('hidden');
+        }
+
+        function closeAdminEditModal() { document.getElementById('admin-edit-modal').classList.add('hidden'); }
+
+        async function handleAdminSaveUser(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-user-id').value;
+            
+            await initCloudDatabase();
+            const idx = APP_MEMBERS.findIndex(m => m.id === id);
+
+            if(idx !== -1) {
+                APP_MEMBERS[idx].name = document.getElementById('edit-user-name').value.trim();
+                APP_MEMBERS[idx].phone = document.getElementById('edit-user-phone').value.trim();
+                APP_MEMBERS[idx].bank = document.getElementById('edit-user-bank').value.trim();
+                APP_MEMBERS[idx].deposit = parseFloat(document.getElementById('edit-user-deposit').value) || 0;
+
+                await commitDatabaseUpdate();
+                closeAdminEditModal();
+                renderAdminDashboard();
+                alert("Member profiles updated successfully by Admin!");
+            }
+        }
+
+        async function executeToggleVerification(userId) {
+            await initCloudDatabase();
+            const idx = APP_MEMBERS.findIndex(m => m.id === userId);
+            if(idx !== -1) {
+                APP_MEMBERS[idx].verified = !APP_MEMBERS[idx].verified;
+                await commitDatabaseUpdate();
+                renderAdminDashboard();
+                alert(`Account status updated to: ${APP_MEMBERS[idx].verified ? 'Verified' : 'Unverified'}`);
+            }
+        }
+
+        function renderAdminDashboard() {
+            let nonAdmin = APP_MEMBERS.filter(m => m.role !== 'admin');
+            let totalDepositedAllTime = nonAdmin.reduce((sum, m) => sum + (m.deposit || 0), 0);
+
+            document.getElementById('adm-total-members').innerText = nonAdmin.length;
+            document.getElementById('adm-total-standard').innerText = `₦${totalDepositedAllTime.toLocaleString()}`;
+            document.getElementById('adm-net-bal').innerText = `₦${(totalDepositedAllTime - GLOBAL_POOL_WITHDRAWALS).toLocaleString()}`;
+            document.getElementById('adm-total-with').innerText = `₦${GLOBAL_POOL_WITHDRAWALS.toLocaleString()}`;
+
+            const pendingContainer = document.getElementById('adm-pending-container');
+            if(!pendingContainer) return;
+            pendingContainer.innerHTML = '';
+            
+            const pendingItems = APP_TRANSACTIONS.filter(t => t.status === "Pending");
+            if(pendingItems.length === 0) {
+                pendingContainer.className = "p-6 text-center text-gray-400 italic text-sm";
+                pendingContainer.innerHTML = "No pending validation confirmations.";
+            } else {
+                pendingContainer.className = "p-4 grid grid-cols-1 md:grid-cols-2 gap-4";
+                pendingItems.forEach(t => {
+                    pendingContainer.innerHTML += `
+                        <div class="bg-gray-50 border rounded-xl p-4 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <div><h4 class="text-sm font-bold">${t.userName}</h4><p class="text-[10px] text-gray-400">${t.timestamp}</p></div>
+                                <span class="text-xs font-extrabold text-emerald-700">₦${t.amount.toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-end space-x-2 pt-3 mt-3 border-t">
+                                <button onclick="executeTransactionResolution('${t.txId}', 'Reject')" class="text-xs bg-white text-gray-500 border px-2 py-1 rounded-lg">Reject</button>
+                                <button onclick="executeTransactionResolution('${t.txId}', 'Approve')" class="text-xs bg-emerald-600 text-white px-3 py-1 rounded-lg">Approve</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const membersBody = document.getElementById('adm-members-table');
+            if(!membersBody) return;
+            membersBody.innerHTML = '';
+            
+            const query = document.getElementById('adm-search-input').value.toLowerCase().trim();
+            const filtered = nonAdmin.filter(m => m.name.toLowerCase().includes(query) || m.username.toLowerCase().includes(query));
+
+            filtered.forEach((m, index) => {
+                let statusBadge = m.verified ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800";
+                let statusText = m.verified ? "Verified" : "Unverified";
+                let verifyBtnText = m.verified ? "Unverify" : "Verify";
+                let verifyBtnColor = m.verified ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-blue-50 text-blue-700 border-blue-200";
+
+                membersBody.innerHTML += `
+                    <tr class="text-xs">
+                        <td class="p-4 text-center font-bold text-gray-500">${index + 1}</td>
+                        <td class="p-4 flex items-center space-x-3">
+                            <img src="${m.avatar || 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'50\' fill=\'%236b7280\'/><text x=\'50%25\' y=\'55%25\' font-size=\'35\' fill=\'white\' font-family=\'sans-serif\' text-anchor=\'middle\'>U</text></svg>'}" class="w-10 h-10 rounded-full object-cover border">
+                            <div><p class="font-bold text-gray-900">${m.name}</p><p class="text-emerald-600">@${m.username}</p></div>
+                        </td>
+                        <td class="p-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadge}">${statusText}</span></td>
+                        <td class="p-4 text-gray-500">${m.regDate || '---'}</td>
+                        <td class="p-4 font-bold text-emerald-700">₦${(m.deposit || 0).toLocaleString()}</td>
+                        <td class="p-4 text-gray-600">${m.phone}</td>
+                        <td class="p-4">
+                            <div class="flex items-center justify-center space-x-2">
+                                <button onclick="executeToggleVerification('${m.id}')" class="px-2.5 py-1 rounded border font-bold transition shadow-sm ${verifyBtnColor}">
+                                    <i class="fa-solid fa-user-check"></i> ${verifyBtnText}
+                                </button>
+                                <button onclick="openAdminEditUserModal('${m.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded border border-emerald-200 font-bold transition shadow-sm">
+                                    <i class="fa-solid fa-user-pen"></i> Edit
+                                </button>
+                                <button onclick="executeAdminChangePassword('${m.id}')" class="bg-white hover:bg-gray-100 text-gray-700 px-2 py-1 rounded border transition shadow-sm">Pass</button>
+                                <button onclick="executeDeleteMember('${m.id}')" class="bg-red-50 text-red-600 px-2 py-1 rounded border border-red-200">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            updateAlertBadgeInterface();
+        }
+
+        async function executeTransactionResolution(txId, action) {
+            await initCloudDatabase();
+            const txIndex = APP_TRANSACTIONS.findIndex(t => t.txId === txId);
+            if (txIndex === -1) return;
+            
+            const tx = APP_TRANSACTIONS[txIndex];
+            const targetUserIndex = APP_MEMBERS.findIndex(m => m.id === tx.userId);
+            
+            if(action === 'Approve') {
+                tx.status = 'Approved';
+                if(targetUserIndex !== -1) APP_MEMBERS[targetUserIndex].deposit = (APP_MEMBERS[targetUserIndex].deposit || 0) + tx.amount;
+            } else { 
+                tx.status = 'Rejected'; 
+            }
+            await commitDatabaseUpdate();
+            renderAdminDashboard();
+        }
+
+        async function openAdminGlobalWithdrawalDialog() {
+            let nonAdmin = APP_MEMBERS.filter(m => m.role !== 'admin');
+            let totalInflows = nonAdmin.reduce((sum, m) => sum + (m.deposit || 0), 0);
+            let netPoolCapital = totalInflows - GLOBAL_POOL_WITHDRAWALS;
+
+            let dropdownMenuText = "Select Payout Recipient:\n\n";
+            nonAdmin.forEach((m, idx) => { dropdownMenuText += `${idx + 1}. ${m.name}\n`; });
+            const userSelectionInput = prompt(dropdownMenuText);
+            if (userSelectionInput === null) return;
+            
+            const selectedIndex = parseInt(userSelectionInput) - 1;
+            if (isNaN(selectedIndex) || selectedIndex < 0 || selectedIndex >= nonAdmin.length) return alert("Invalid choice.");
+
+            const targetedMember = nonAdmin[selectedIndex];
+            const payoutAmountInput = prompt(`Recipient: ${targetedMember.name}\nNet Pool: ₦${netPoolCapital.toLocaleString()}\n\nEnter amount (₦):`);
+            if (payoutAmountInput === null) return;
+            
+            const finalWithdrawalAmount = parseFloat(payoutAmountInput);
+            if (isNaN(finalWithdrawalAmount) || finalWithdrawalAmount <= 0 || finalWithdrawalAmount > netPoolCapital) return alert("Invalid amount.");
+
+            await initCloudDatabase();
+            GLOBAL_POOL_WITHDRAWALS += finalWithdrawalAmount;
+            APP_TRANSACTIONS.push({
+                txId: "tx_" + Date.now(),
+                userId: targetedMember.id,
+                userName: targetedMember.name,
+                amount: finalWithdrawalAmount,
+                type: "Group Payout",
+                note: `Rotation payout disbursed to ${targetedMember.name}`,
+                status: "Approved", 
+                timestamp: new Date().toLocaleString()
+            });
+            await commitDatabaseUpdate();
+            alert("Payout Successful!");
+            renderAdminDashboard();
+        }
+
+        async function executeAdminChangePassword(userId) {
+            await initCloudDatabase();
+            const idx = APP_MEMBERS.findIndex(m => m.id === userId);
+            if (idx === -1) return;
+            
+            const newPassword = prompt(`Enter new password for ${APP_MEMBERS[idx].name}:`);
+            if (newPassword === null || newPassword.trim().length < 6) return alert("Min 6 chars.");
+            
+            APP_MEMBERS[idx].password = newPassword.trim();
+            await commitDatabaseUpdate();
+            alert("Password changed!");
+            renderAdminDashboard();
+        }
+
+        async function executeDeleteMember(userId) {
+            if(!confirm("Shin da gaske kake son goge wannan mamba?")) return;
+            await initCloudDatabase();
+            APP_MEMBERS = APP_MEMBERS.filter(m => m.id !== userId);
+            await commitDatabaseUpdate();
+            renderAdminDashboard();
+        }
+
+        function printAdminMembersRegistry() {
+            let nonAdmin = APP_MEMBERS.filter(m => m.role !== 'admin');
+            let rowsHtml = nonAdmin.map((m, idx) => `
+                <tr style="border-bottom: 1px solid #e2e8f0; font-size: 13px;">
+                    <td style="padding: 12px; text-align: center;">${idx + 1}</td>
+                    <td style="padding: 12px; font-weight: 600;">${m.name}</td>
+                    <td style="padding: 12px;">${m.verified ? 'Verified' : 'Unverified'}</td>
+                    <td style="padding: 12px;">${m.regDate || '---'}</td>
+                    <td style="padding: 12px; font-weight: bold; color: #047857;">₦${(m.deposit || 0).toLocaleString()}</td>
+                    <td style="padding: 12px;">${m.phone}</td>
+                </tr>
+            `).join('');
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = `<div style="padding: 30px;"><h2>Members Registry</h2><table style="width:100%; border-collapse:collapse;">${rowsHtml}</table></div>`;
+            printArea.classList.remove('hidden'); window.print();
+            setTimeout(() => { printArea.classList.add('hidden'); }, 500);
+        }
+
+        function printUserProfileReport() {
+            const u = APP_MEMBERS.find(m => m.id === CURRENT_SESSION_USER.id);
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = `<div style="padding:40px;"><h1>Statement of Contribution</h1><p>Name: ${u.name}</p><h2>Total: ₦${(u.deposit || 0).toLocaleString()}</h2></div>`;
+            printArea.classList.remove('hidden'); window.print();
+            setTimeout(() => { printArea.classList.add('hidden'); }, 500);
+        }
+    </script>
+</body>
+</html>
